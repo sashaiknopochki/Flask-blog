@@ -25,3 +25,16 @@ h1 {
 .post p {
     margin: 10px 0;
 }
+
+.button {
+    background-color: black;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+section {
+    margin-bottom: 24px;
+}
