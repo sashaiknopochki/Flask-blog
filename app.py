@@ -31,6 +31,7 @@ def add():
             f.seek(0)
             json.dump(blog_posts, f, indent=2)
             f.truncate()
+            return redirect(url_for('index'))
     return render_template('add.html')
 
 
@@ -47,6 +48,36 @@ def delete(post_id: int):
         json.dump(new_posts, f, indent=2)
         f.truncate()
     return redirect(url_for('index'))
+
+@app.route('/update/<int:post_id>', methods=['GET', 'POST'])
+def update(post_id: int):
+    """Updates a post in the JSON file."""
+    with open('data.json', 'r+') as f:
+        blog_posts = json.load(f)
+        # Fetch the blog post by ID (not by array index)
+        post = None
+        for p in blog_posts:
+            if p['id'] == post_id:
+                post = p
+                break
+        # Post not found
+        if post is None:
+            return "Post not found", 404
+        # Feature
+        if request.method == 'POST':
+            for post in blog_posts:
+                if post['id'] == post_id:
+                    post['id'] = post_id
+                    post['author'] = request.form['author']
+                    post['title'] = request.form['title']
+                    post['content'] = request.form['content']
+                    f.seek(0)
+                    json.dump(blog_posts, f, indent=2)
+                    f.truncate()
+                    return redirect(url_for('index'))
+        return render_template('update.html',
+                               post_id=post_id, title=post['title'], author=post['author'], content=post['content'])
+
 
 
 if __name__ == '__main__':
