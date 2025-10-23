@@ -18,9 +18,15 @@
     "content": "This is another post."
   },
   {
-    "id": 4,
-    "author": "Sasha",
-    "title": "Test Post",
-    "content": "This is another post."
+    "id": 5,
+    "author": "S",
+    "title": "New shit",
+    "content": "No comments."
+  },
+  {
+    "id": 6,
+    "author": "S",
+    "title": "Not new again",
+    "content": "78909870978"
   }
 ]
